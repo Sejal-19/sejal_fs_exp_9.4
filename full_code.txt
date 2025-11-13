@@ -1,0 +1,60 @@
+========================= .github/workflows/main.yml =========================
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build the project
+        run: npm run build
+
+============================== package.json ==============================
+{
+  "name": "ci-cd-pipeline-demo",
+  "version": "1.0.0",
+  "description": "Demo project for GitHub Actions CI/CD",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node tests/app.test.js",
+    "build": "echo 'Building project...' && mkdir -p dist && echo '<h1>Build Successful</h1>' > dist/index.html",
+    "start": "node src/index.js"
+  },
+  "author": "Sejal Wadhwa",
+  "license": "MIT"
+}
+
+============================== src/index.js ==============================
+console.log("✅ App started successfully!");
+
+============================== tests/app.test.js ==============================
+console.log("🧪 Running basic tests...");
+
+const add = (a, b) => a + b;
+
+if (add(2, 3) === 5) {
+  console.log("✅ Test Passed: add(2, 3) === 5");
+} else {
+  console.error("❌ Test Failed");
+  process.exit(1);
+}
+
+============================== END OF FILE ==============================
